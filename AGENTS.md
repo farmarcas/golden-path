@@ -26,7 +26,7 @@ Por quê: assim o que você pediu não se mistura com o manual.
 ## Como decidir
 
 1. Leia o pedido e liste os contextos envolvidos: interface, API, banco, ambiente local.
-2. Se o repositório consumidor já tiver stack, preserve o que está lá.
+2. Se o repositório consumidor já tiver stack e identidade visual (tema, tokens, componentes), preserve o que está lá. Se a pessoa informar um design system ou marca, ele vale.
 3. Se for aplicação nova e a pessoa não escolher stack, use o padrão abaixo.
 4. Abra o guia do contexto e, em seguida, a skill da atividade.
 5. Siga os passos da skill na ordem e feche o checklist dela antes de encerrar.
@@ -63,7 +63,7 @@ Esta ordem é um caminho, não uma lista obrigatória. Pule a etapa cujo context
 
 1. **Banco** — modelar e versionar o schema, quando houver dados persistidos.
 2. **API** — contrato HTTP, módulos e testes da regra de negócio, quando houver backend.
-3. **Interface** — estrutura da tela e, se houver visual, Tailwind.
+3. **Interface** — estrutura da tela, design system Alquimia, Tailwind e guia de UX.
 4. **Ambiente** — Dockerfiles e Compose, quando o projeto precisar rodar em container.
 5. **Subir** — somente quando a pessoa pedir para rodar, ou quando a entrega incluir o ambiente no ar.
 6. **Documentar** — PRD, funcional e changelog, ao fechar cada funcionalidade.
@@ -72,17 +72,23 @@ Schema, migration e seed nascem nas skills de banco. A skill de API consome o ba
 
 ## Interface — React
 
-Guia: `frontend/FRONTEND.MD`  
-Contexto extra: `frontend/README.md`
+Guia: `frontend/FRONTEND.MD` 
+Contexto extra: `frontend/README.md`, `frontend/DESIGN-SYSTEM.md` e `frontend/UX-GUIDELINES.md`
 
-Abra este contexto ao criar ou alterar tela, componente, página, hook, estado ou visual.
+Abra este contexto ao criar ou alterar tela, componente, página, hook, estado, visual ou texto de interface.
 
 | Atividade | Skill | Abra quando | Pule quando |
 | --- | --- | --- | --- |
 | Estrutura, componente, página, hook, estado, props, acessibilidade | `frontend/react/skills/component-development/SKILL.md` | Criar ou alterar página, feature, componente ou hook; extrair JSX; colocar dados ou regra na UI | O pedido for só cor, espaçamento, `className` ou variante visual |
+| Design system Alquimia: qual componente usar, tokens, ícones | `frontend/react/skills/design-system/SKILL.md` | Criar ou alterar qualquer tela ou visual; escolher botão, campo, seleção, modal, tabela, aviso | O pedido não tem nenhuma mudança visível (só backend, banco ou ambiente) |
 | Tailwind, token, `className`, variante, primitivo visual | `frontend/react/skills/styling-tailwind/SKILL.md` | Escrever classe, cor, espaçamento, tipografia ou primitivo em `components/ui` | O pedido for só estrutura, estado ou dados, sem mudança visual |
+| Usabilidade (heurísticas de Nielsen, Leis de UX), textos, estados, acessibilidade, Revisão de UX | `frontend/react/skills/ux-guidelines/SKILL.md` | Criar ou alterar tela, fluxo, formulário, modal, mensagem ou estado vazio | O pedido não tem nenhuma mudança visível |
 
-Tela ou componente novo: leia `component-development` e, em seguida, `styling-tailwind`.
+Tela ou componente novo: leia `component-development`, `design-system`, `styling-tailwind` e `ux-guidelines`, nesta ordem. Toda entrega de interface termina com a "Revisão de UX" (formato em `frontend/UX-GUIDELINES.md`).
+
+Conflito entre regras: vale o pedido explícito da pessoa (inclusive design system ou marca que ela informar), depois a identidade visual do projeto existente, depois o design system Alquimia, depois o guia de UX, depois a convenção da plataforma. Se o pedido quebrar regra de severidade 3 ou 4 do guia de UX, faça o pedido e avise qual regra e qual risco.
+
+O design system Alquimia está documentado em Vue; aqui ele é reproduzido em React, com os mesmos nomes (`Ads*`), tokens e contrato.
 
 ## API — Backend
 

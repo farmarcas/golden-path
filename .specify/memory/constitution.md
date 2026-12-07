@@ -16,7 +16,7 @@ valores só para uso local. As portas são publicadas só em `127.0.0.1`.
 
 ### III. Stack padrão
 PostgreSQL 16 (serviço `postgres`), API em Node 22 com TypeScript e Prisma, e front
-em React + Vite com Tailwind. Trocar ou acrescentar tecnologia exige justificativa escrita no
+em React + Vite com Tailwind e o design system Alquimia (princípio XI). Trocar ou acrescentar tecnologia exige justificativa escrita no
 `plan.md` da funcionalidade. Os serviços conversam pelo nome do serviço,
 nunca por `localhost`.
 
@@ -70,6 +70,22 @@ em português simples e de negócio; o que não se sabe vira `[A CONFIRMAR]`, nu
 suposição. Aplicação que já existe e não tem esses documentos recebe a primeira
 versão antes de sua próxima funcionalidade.
 
+### XI. Interface segue o design system e o guia de UX (NÃO NEGOCIÁVEL)
+Toda tela, fluxo e componente usa a identidade visual de referência: a que a pessoa informar, a do projeto existente ou, em projeto novo sem referência, o design system Alquimia
+(https://alquimia-ds.2-end.online/design-system), reproduzido em React com os
+mesmos nomes, tokens e contrato (`frontend/DESIGN-SYSTEM.md`), e segue as
+heurísticas de Nielsen e as Leis de UX em `frontend/UX-GUIDELINES.md`. O
+`spec.md` e o `plan.md` de funcionalidade com interface listam a tarefa
+principal, a ação primária e os estados (carregando, vazio, erro, sucesso e sem
+permissão). Textos da interface em português do Brasil, pelas regras T do guia.
+
+Toda entrega de interface termina com a "Revisão de UX" no formato do guia.
+Problema de severidade 3 ou 4 é corrigido antes de entregar ou avisado à pessoa;
+se o pedido dela quebrar uma dessas regras, o agente faz o pedido e avisa qual
+regra e qual risco. Componente que o design system não tem é criado com os
+tokens dele e registrado em "Componentes novos" na revisão. Em conflito: pedido
+explícito (inclusive design system ou marca informados pela pessoa), identidade do projeto existente, design system Alquimia, guia de UX, convenção da plataforma. Em projeto existente, o tema e os componentes dele não são trocados pelo Alquimia, e as regras de comportamento e acessibilidade continuam valendo.
+
 ## Restrições Adicionais
 - Segredos nunca entram no git: nada de senhas reais, chaves ou tokens no repositório.
 - Seguir as skills de cada área (`infrastructure/docker`, `database`, `frontend`,
@@ -81,6 +97,7 @@ versão antes de sua próxima funcionalidade.
 - Exceção única: correções pequenas em algo que já existe (texto, cor, bug
   simples) podem ser feitas direto, sem spec.
 - Ao concluir, atualizar o PRD, o funcional e o changelog (skill `product-docs`).
+- Ao concluir entrega com interface, incluir a "Revisão de UX" (skill `ux-guidelines`).
 - Ao concluir, confirmar que o ambiente sobe e informar a URL de acesso.
 
 ## Governance
@@ -88,4 +105,4 @@ Esta constituição prevalece sobre outras práticas do projeto. Mudanças exige
 atualizar este arquivo e a versão abaixo. Todo `plan.md` deve verificar
 conformidade com estes princípios. Guia de uso diário: `CLAUDE.md` e `SPECKIT.md`.
 
-**Version**: 1.4.0 | **Ratified**: 2026-10-09 | **Last Amended**: 2026-11-23
+**Version**: 1.5.0 | **Ratified**: 2026-10-09 | **Last Amended**: 2026-12-03

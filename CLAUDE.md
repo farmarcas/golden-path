@@ -18,6 +18,14 @@ Para criar uma aplicação ou funcionalidade nova, **não escreva código antes 
 - Se a pessoa não digitou os comandos `/speckit-*`, conduza você mesmo: leia o `SKILL.md` da etapa em `.claude/skills/speckit-<etapa>/` e siga.
 - Única exceção: correção pequena em algo que já existe (texto, cor, bug simples).
 
+## UX e design system
+Antes de criar ou alterar qualquer tela, fluxo ou componente de interface, leia `frontend/UX-GUIDELINES.md` e `frontend/DESIGN-SYSTEM.md` e siga as skills `design-system` e `ux-guidelines` (`frontend/FRONTEND.MD`).
+- Identidade visual: se a pessoa informar um design system, marca ou paleta, use o que ela passou. Se o projeto já existir, respeite o tema, os tokens e os componentes dele, sem trocar pelo Alquimia. Só em projeto novo sem referência use o design system Alquimia (https://alquimia-ds.2-end.online/design-system), reproduzido em React. Não use cor, fonte ou espaço fora dos tokens da identidade em uso.
+- Implemente todos os estados: carregando, vazio, erro, sucesso e sem permissão.
+- Textos da interface em português do Brasil, pelas regras T do guia.
+- Ao terminar, inclua na resposta a "Revisão de UX" no formato do guia, em linguagem simples.
+- Não entregue com problemas de severidade 3 ou 4 sem avisar a pessoa. Se o pedido dela quebrar uma regra de severidade 3 ou 4, faça o pedido e avise qual regra e qual risco.
+
 ## Pré-requisito
 - Docker Desktop instalado e aberto.
 
