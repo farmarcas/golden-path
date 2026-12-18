@@ -82,11 +82,11 @@ Abra este contexto ao criar ou alterar tela, componente, página, hook, estado, 
 | Estrutura, componente, página, hook, estado, props, acessibilidade | `frontend/react/skills/component-development/SKILL.md` | Criar ou alterar página, feature, componente ou hook; extrair JSX; colocar dados ou regra na UI | O pedido for só cor, espaçamento, `className` ou variante visual |
 | Design system Alquimia: qual componente usar, tokens, ícones | `frontend/react/skills/design-system/SKILL.md` | Criar ou alterar qualquer tela ou visual; escolher botão, campo, seleção, modal, tabela, aviso | O pedido não tem nenhuma mudança visível (só backend, banco ou ambiente) |
 | Tailwind, token, `className`, variante, primitivo visual | `frontend/react/skills/styling-tailwind/SKILL.md` | Escrever classe, cor, espaçamento, tipografia ou primitivo em `components/ui` | O pedido for só estrutura, estado ou dados, sem mudança visual |
-| Usabilidade (heurísticas de Nielsen, Leis de UX), textos, estados, acessibilidade, Revisão de UX | `frontend/react/skills/ux-guidelines/SKILL.md` | Criar ou alterar tela, fluxo, formulário, modal, mensagem ou estado vazio | O pedido não tem nenhuma mudança visível |
+| Usabilidade (heurísticas de Nielsen, Leis de UX), textos, estados, acessibilidade, sugestões de melhoria | `frontend/react/skills/ux-guidelines/SKILL.md` | Criar ou alterar tela, fluxo, formulário, modal, mensagem ou estado vazio | O pedido não tem nenhuma mudança visível |
 
-Tela ou componente novo: leia `component-development`, `design-system`, `styling-tailwind` e `ux-guidelines`, nesta ordem. Toda entrega de interface termina com a "Revisão de UX" (formato em `frontend/UX-GUIDELINES.md`).
+Tela ou componente novo: leia `component-development`, `design-system`, `styling-tailwind` e `ux-guidelines`, nesta ordem. Se sobrar algo a melhorar na interface, a entrega termina com "Sugestões de melhoria da interface" (formato O que / Por quê / Sugestão em `frontend/UX-GUIDELINES.md`). Se tudo estiver OK, a revisão não aparece.
 
-Conflito entre regras: vale o pedido explícito da pessoa (inclusive design system ou marca que ela informar), depois a identidade visual do projeto existente, depois o design system Alquimia, depois o guia de UX, depois a convenção da plataforma. Se o pedido quebrar regra de severidade 3 ou 4 do guia de UX, faça o pedido e avise qual regra e qual risco.
+Conflito entre regras: vale o pedido explícito da pessoa (inclusive design system ou marca que ela informar), depois a identidade visual do projeto existente, depois o design system Alquimia, depois o guia de UX, depois a convenção da plataforma. Se o pedido quebrar regra de severidade 3 ou 4 do guia de UX, faça o pedido e avise no formato O que / Por quê / Sugestão.
 
 O design system Alquimia está documentado em Vue; aqui ele é reproduzido em React, com os mesmos nomes (`Ads*`), tokens e contrato.
 

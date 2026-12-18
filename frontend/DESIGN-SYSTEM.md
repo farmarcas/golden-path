@@ -12,7 +12,7 @@ Antes de escolher cor, componente ou fonte, decida de onde vem a identidade visu
 2. **Projeto existente.** Se o projeto já tem interface, a identidade dele vale. Leia o que já existe antes de criar qualquer coisa: arquivo de tema e tokens (CSS ou configuração do Tailwind), pasta de componentes de interface e as cores, fontes e espaçamentos usados nas telas. Reuse esses tokens e componentes. Não troque pelo Alquimia e não misture os dois sistemas no mesmo projeto.
 3. **Projeto novo sem referência.** Use o Alquimia, descrito neste guia.
 
-A identidade do projeto não dispensa as regras de comportamento e acessibilidade do [UX-GUIDELINES.md](UX-GUIDELINES.md). Se a identidade quebrar uma regra de severidade 3 ou 4 (por exemplo, contraste de texto abaixo de 4,5:1, regra A.1), siga a identidade, avise a pessoa com a regra e o risco, e liste o caso em "Pendências" da Revisão de UX.
+A identidade do projeto não dispensa as regras de comportamento e acessibilidade do [UX-GUIDELINES.md](UX-GUIDELINES.md). Se a identidade quebrar uma regra de severidade 3 ou 4 (por exemplo, contraste de texto abaixo de 4,5:1), siga a identidade e avise a pessoa em "Sugestões de melhoria da interface", no formato O que / Por quê / Sugestão.
 
 ## Vue no site, React aqui
 
@@ -159,7 +159,7 @@ Mais de 7 opções: ligue a busca (UX H6.3, H8.2). Texto de apoio (`hint`) em ca
 
 ## Como o design system atende o guia de UX
 
-Use esta tabela ao fazer a Revisão de UX: o que já vem pronto no componente e o que o agente ainda precisa preencher.
+Use esta tabela ao conferir a interface: o que já vem pronto no componente e o que o agente ainda precisa preencher. O que sobrar a melhorar vai para "Sugestões de melhoria da interface".
 
 | Regra de UX | Componente | O que o agente preenche |
 | --- | --- | --- |
@@ -178,7 +178,7 @@ Use esta tabela ao fazer a Revisão de UX: o que já vem pronto no componente e 
 
 ## O que o design system ainda não cobre
 
-Quando a necessidade cair numa destas lacunas, crie o componente em `src/components/ui/` com os tokens `ads-*`, avise a pessoa e liste-o em "Componentes novos" na Revisão de UX, para o time de design system avaliar:
+Quando a necessidade cair numa destas lacunas, crie o componente em `src/components/ui/` com os tokens `ads-*`, avise a pessoa e inclua-o em "Sugestões de melhoria da interface", para o time de design system avaliar:
 
 - botão ou confirmação destrutiva (não há tipo de `AdsButton` para isso; use a escala `warning` e mantenha a ação longe das ações comuns, UX H5.6);
 - migalha de pão (breadcrumb), seção de formulário com título e máscara de CPF, CNPJ, CEP e telefone (UX H5.1, H6.4);

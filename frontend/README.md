@@ -9,7 +9,7 @@ A pasta `frontend/react/skills/` é o norte dos agentes que constroem a interfac
 | Desenvolvimento de componentes | `frontend/react/skills/component-development/SKILL.md` | Estrutura, componentes, estado, hooks e acessibilidade |
 | Design system Alquimia | `frontend/react/skills/design-system/SKILL.md` | Escolha do componente `Ads*`, tokens, ícones e lacunas |
 | Estilização com Tailwind | `frontend/react/skills/styling-tailwind/SKILL.md` | Tokens, classes, variantes e primitivos visuais |
-| Guia de UX | `frontend/react/skills/ux-guidelines/SKILL.md` | Estados, textos, acessibilidade e Revisão de UX |
+| Guia de UX | `frontend/react/skills/ux-guidelines/SKILL.md` | Estados, textos, acessibilidade e sugestões de melhoria |
 
 Qual skill abrir em cada contexto está em `frontend/FRONTEND.MD`.
 
@@ -19,7 +19,7 @@ Qual skill abrir em cada contexto está em `frontend/FRONTEND.MD`.
 | --- | --- |
 | [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) | Design system Alquimia aplicado ao React: tradução do site (Vue) para React, tokens, catálogo de componentes, lacunas |
 | [design-system/globals.css](design-system/globals.css) | Tokens do design system em Tailwind 4, prontos para copiar para `src/styles/globals.css` |
-| [UX-GUIDELINES.md](UX-GUIDELINES.md) | Heurísticas de Nielsen e Leis de UX como regras com ID (H1 a H10, A, T, V), valores padrão, severidade e formato da Revisão de UX |
+| [UX-GUIDELINES.md](UX-GUIDELINES.md) | Heurísticas de Nielsen e Leis de UX como regras com ID (H1 a H10, A, T, V), valores padrão, severidade e formato das sugestões de melhoria (O que / Por quê / Sugestão) |
 
 ## `component-development`
 
@@ -80,7 +80,7 @@ Aplica o guia de UX (`frontend/UX-GUIDELINES.md`) a toda interface: heurísticas
 
 O arquivo contém:
 
-1. **Passos obrigatórios** — tarefa principal, ação primária única, estados (carregando, vazio, erro, sucesso, sem permissão), componente existente, textos em português e Revisão de UX no fim da resposta.
+1. **Passos obrigatórios** — tarefa principal, ação primária única, estados (carregando, vazio, erro, sucesso, sem permissão), componente existente, textos em português e, só se houver pendência, "Sugestões de melhoria da interface" no fim da resposta.
 2. **Prioridade em conflito** — pedido explícito, design system, guia de UX, convenção da plataforma.
 3. **Severidade** — 3 e 4 corrigidos antes de entregar ou avisados; 1 e 2 viram melhorias.
 4. **Checklist e limites**.
@@ -92,5 +92,5 @@ O arquivo contém:
 - Estrutura, estado, props e acessibilidade: `component-development`.
 - Componente e tokens do design system: `design-system`.
 - Visual Tailwind: `styling-tailwind`.
-- Usabilidade, textos e Revisão de UX: `ux-guidelines`.
+- Usabilidade, textos e sugestões de melhoria: `ux-guidelines`.
 - Tela ou componente novo: as quatro, nesta ordem: `component-development`, `design-system`, `styling-tailwind`, `ux-guidelines`.

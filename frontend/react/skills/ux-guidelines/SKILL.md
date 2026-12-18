@@ -2,9 +2,9 @@
 name: ux-guidelines
 description: >-
   Aplica as heurísticas de Nielsen e as Leis de UX em toda tela, fluxo e
-  componente: estados, textos em português, acessibilidade e a "Revisão de UX"
-  no fim da resposta. Use ao criar ou alterar interface, formulário, modal,
-  mensagem, tabela ou fluxo de várias etapas.
+  componente: estados, textos em português, acessibilidade e, só quando houver
+  algo a melhorar, as "Sugestões de melhoria da interface". Use ao criar ou
+  alterar interface, formulário, modal, mensagem, tabela ou fluxo de várias etapas.
 ---
 
 # Guia de UX
@@ -33,7 +33,7 @@ Pule quando o pedido for só backend, banco ou ambiente, sem nenhuma mudança vi
 6. Construa seguindo `component-development` (estrutura) e `styling-tailwind` (visual), aplicando H1 a H10, A, T e V.
 7. Escreva todos os textos em português do Brasil, na linguagem do usuário final, pelas regras T.
 8. Confira a interface contra o guia e feche o checklist abaixo.
-9. Termine a resposta com a **Revisão de UX**, no formato de `frontend/UX-GUIDELINES.md` (seção "Formato da entrega").
+9. Se sobrar algo que não está OK, termine a resposta com **Sugestões de melhoria da interface**, no formato de `frontend/UX-GUIDELINES.md` (seção "Formato da entrega"). Se tudo estiver OK, não mencione a revisão.
 
 ## Prioridade em conflito
 
@@ -45,13 +45,26 @@ Pule quando o pedido for só backend, banco ou ambiente, sem nenhuma mudança vi
 
 Quando a identidade visual vier do pedido ou do projeto existente, use a skill `design-system` para decidir a fonte antes de aplicar estas regras.
 
-Se o pedido violar regra de severidade 3 ou 4, faça o que foi pedido e avise qual regra foi quebrada e o risco, em linguagem simples.
+Se o pedido violar regra de severidade 3 ou 4, faça o que foi pedido e avise no formato de sugestão (O que / Por quê / Sugestão), em linguagem simples.
 
 ## Severidade
 
-- 3 ou 4: corrija antes de entregar. Se não for possível, avise a pessoa na resposta e liste em "Pendências".
-- 1 ou 2: liste em "Melhorias sugeridas".
+- 0: não mencione.
+- 3 ou 4: corrija antes de entregar. Se não for possível, avise a pessoa no formato de sugestão.
+- 1 ou 2: entre em "Sugestões de melhoria da interface".
 - Referência: perda de dados, ação irreversível sem confirmação e fluxo sem saída são 4. Erro sem mensagem clara e falta de estado de carregamento são 3.
+
+## Como falar com a pessoa
+
+- Sem tabela de heurísticas. Sem "OK", "Atenção" ou "Problema". Sem códigos (H1, A.2, T.3).
+- Só mostre o que ainda precisa melhorar.
+- Cada ponto usa o mesmo espírito do Spec Kit:
+
+```text
+O que: [o ponto, em uma frase]
+Por quê: [o risco ou o prejuízo para quem usa, em uma frase]
+Sugestão: [o que fazer para resolver, em uma frase]
+```
 
 ## Os pontos que mais falham
 
@@ -70,12 +83,12 @@ Confira estes primeiro, porque são os que mais passam despercebidos:
 
 - [ ] Tarefa principal e ação primária definidas; só há uma ação primária por tela.
 - [ ] Carregando, vazio, erro, sucesso e sem permissão tratados (ou ausência justificada).
-- [ ] Componentes e tokens do design system; componente novo justificado e listado.
+- [ ] Componentes e tokens do design system; componente novo justificado e, se existir, listado nas sugestões.
 - [ ] Todo campo com `label`, texto de apoio quando preciso, erro junto ao campo.
 - [ ] Teclado completo, foco visível, `aria-label` em botão só de ícone, `aria-live` em mudança dinâmica.
 - [ ] Textos em português do Brasil pelas regras T; datas, números e moedas no padrão brasileiro.
 - [ ] Ações destrutivas com confirmação ou "Desfazer" e longe das ações comuns.
-- [ ] Revisão de UX incluída no fim da resposta, com problemas de severidade 3 e 4 corrigidos ou avisados.
+- [ ] Se houver pendência, a resposta traz "Sugestões de melhoria da interface" no formato O que / Por quê / Sugestão. Se tudo estiver OK, a revisão não aparece.
 
 ## Limites desta skill
 

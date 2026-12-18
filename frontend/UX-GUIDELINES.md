@@ -36,11 +36,11 @@ Aplique as regras de H1 a H10, A, T e V e os "Valores padrão". Implemente todos
 
 ## Depois de criar
 
-Faça a "Revisão final" e inclua o resultado na resposta. Corrija os problemas de severidade 3 e 4 antes de entregar. Os de severidade 1 e 2 podem ser listados como melhorias.
+Faça a revisão final em silêncio, contra as regras H1 a H10, A, T e V. Corrija os problemas de severidade 3 e 4 antes de entregar. Só mostre algo na resposta quando houver item que não ficou OK: use "Sugestões de melhoria da interface", no formato abaixo. Se tudo estiver OK, não mencione a revisão.
 
 ## Regras por heurística
 
-Cada regra tem um ID (H1.1, H1.2…) para ser citada na Revisão final. "Deve" é obrigatório. "Evite" lista anti-padrões que contam como problema.
+Cada regra tem um ID (H1.1, H1.2…) para o agente citar internamente ao decidir o que sugerir. "Deve" é obrigatório. "Evite" lista anti-padrões que contam como problema.
 
 ### H1. Visibilidade do status do sistema
 
@@ -202,7 +202,7 @@ O design system Alquimia substitui a antiga "base visual provisória" no que ele
 - **V.1** Antes de criar um componente, procure no design system e no repositório um existente que resolva o caso e reutilize.
 - **V.2** Cores, espaçamentos, tipografia, raios e sombras ficam centralizados num único arquivo de tokens (`src/styles/globals.css`, a partir de `frontend/design-system/ads-tokens.css`). Nunca coloque valores soltos nos componentes.
 - **V.3** Use espaçamentos múltiplos de 4px (4, 8, 12, 16, 24, 32, 48).
-- **V.4** Componente que o design system não tem fica numa pasta compartilhada (`components/ui/`), com props nomeadas de forma clara, e é listado na Revisão de UX em "Componentes novos", para o time de design system avaliar depois.
+- **V.4** Componente que o design system não tem fica numa pasta compartilhada (`components/ui/`), com props nomeadas de forma clara, e entra nas "Sugestões de melhoria da interface" para o time de design system avaliar depois.
 
 ### Tipografia
 
@@ -238,44 +238,46 @@ Use estes valores quando o design system não definir outro. Traduzem as Leis de
 
 ## Revisão final
 
-Ao terminar uma tela ou fluxo, revise o que foi gerado contra as regras H1 a H10, A, T e V e os valores padrão. Corrija tudo de severidade 3 ou 4 antes de entregar e reporte o resultado no formato abaixo.
+Ao terminar uma tela ou fluxo, revise o que foi gerado contra as regras H1 a H10, A, T e V e os valores padrão. Corrija tudo de severidade 3 ou 4 antes de entregar.
+
+Não mostre tabela de heurísticas. Não diga "OK", "Atenção" ou "Problema". Não liste o que já está em ordem. Se tudo estiver OK, a resposta termina sem bloco de revisão.
+
+Só quando sobrar algo a melhorar (severidade 1–2, ou 3–4 que não deu para corrigir, ou componente novo fora do design system), inclua no fim da resposta o bloco abaixo, em linguagem simples, sem jargão e sem códigos de regra (H1, A.2 etc.).
 
 ### Escala de severidade
 
 | Nota | Nível | O que fazer |
 | --- | --- | --- |
-| 0 | Não é problema | Nada. |
-| 1 | Cosmético | Listar como melhoria. |
-| 2 | Menor | Listar como melhoria, com sugestão. |
-| 3 | Maior | Corrigir antes de entregar. Se não for possível, avisar a pessoa. |
-| 4 | Catástrofe | Corrigir antes de entregar. Nunca entregar sem avisar. |
+| 0 | Não é problema | Nada. Não mencione. |
+| 1 | Cosmético | Entrar em "Sugestões de melhoria da interface". |
+| 2 | Menor | Entrar em "Sugestões de melhoria da interface". |
+| 3 | Maior | Corrigir antes de entregar. Se não for possível, avisar a pessoa no mesmo formato de sugestão. |
+| 4 | Catástrofe | Corrigir antes de entregar. Nunca entregar sem avisar no mesmo formato de sugestão. |
 
 Para decidir a nota, considere a frequência (quantos usuários são afetados), o impacto (se dá para contornar) e a persistência (se acontece toda vez). Como referência: perda de dados, ação irreversível sem confirmação e fluxo sem saída são 4; erro sem mensagem clara e falta de estado de carregamento são 3.
 
 ### Formato da entrega
 
-Inclua este bloco no fim da resposta, em linguagem simples:
+```text
+## Sugestões de melhoria da interface
 
-```markdown
-## Revisão de UX
-**Tarefa principal:** <uma frase>
-**Ação primária:** <nome do botão ou ação>
-**Estados implementados:** <estados implementados; justifique os ausentes>
+O que: [o ponto da tela ou do fluxo, em uma frase]
+Por quê: [o risco ou o prejuízo para quem usa, em uma frase]
+Sugestão: [o que fazer para resolver, em uma frase]
+```
 
-| Heurística | Status | Observação |
-| --- | --- | --- |
-| H1 Visibilidade do status | OK / Atenção / Problema | ... |
-| H2 Mundo real | ... | ... |
-| ... | ... | ... |
-| H10 Ajuda e documentação | ... | ... |
-| A Acessibilidade | ... | ... |
-| T Textos da interface | ... | ... |
-| V Base visual | ... | ... |
+Um bloco por ponto. Sem tabela. Sem citar ID de heurística. Exemplo:
 
-**Problemas corrigidos:** <regra – o que foi ajustado>
-**Melhorias sugeridas (severidade 1–2):** <regra – sugestão>
-**Pendências (severidade 3–4):** <regra – motivo e risco, ou "nenhuma">
-**Componentes novos:** <nome – por que foi criado, ou "nenhum">
+```text
+## Sugestões de melhoria da interface
+
+O que: o botão de salvar não mostra que está enviando.
+Por quê: a pessoa pode clicar de novo e gravar a mesma coisa duas vezes.
+Sugestão: deixar o botão desabilitado com um carregando enquanto a gravação roda.
+
+O que: foi criado um componente de máscara de CPF que o design system ainda não tem.
+Por quê: assim o visual pode ficar diferente do resto do produto se o time de design system lançar o componente oficial.
+Sugestão: o time de design system avaliar se esse componente entra no catálogo.
 ```
 
 ## Referências

@@ -10,7 +10,7 @@ description: >-
 
 # Desenvolvimento de componentes React
 
-Esta skill é o norte para estrutura, responsabilidade e comportamento. Siga os passos na ordem. Todo componente visível usa Tailwind pela skill `frontend/react/skills/styling-tailwind/SKILL.md` e o design system Alquimia pela skill `frontend/react/skills/design-system/SKILL.md`. As regras de usabilidade (estados, textos, acessibilidade, Revisão de UX) estão em `frontend/react/skills/ux-guidelines/SKILL.md`. Ao criar tela ou componente, leia nesta ordem: esta, `design-system`, `styling-tailwind` e `ux-guidelines`.
+Esta skill é o norte para estrutura, responsabilidade e comportamento. Siga os passos na ordem. Todo componente visível usa Tailwind pela skill `frontend/react/skills/styling-tailwind/SKILL.md` e o design system Alquimia pela skill `frontend/react/skills/design-system/SKILL.md`. As regras de usabilidade (estados, textos, acessibilidade e, se precisar, sugestões de melhoria) estão em `frontend/react/skills/ux-guidelines/SKILL.md`. Ao criar tela ou componente, leia nesta ordem: esta, `design-system`, `styling-tailwind` e `ux-guidelines`.
 
 ## Quando aplicar
 
@@ -32,7 +32,7 @@ Leia esta skill antes de:
 7. Trate carregamento, vazio e erro no mesmo fluxo da feature.
 8. Use HTML semântico e garanta teclado e rótulos.
 9. Percorra o checklist de conclusão antes de encerrar.
-10. Feche a resposta com a Revisão de UX da skill `ux-guidelines`.
+10. Se sobrar algo a melhorar na interface, feche a resposta com "Sugestões de melhoria da interface" da skill `ux-guidelines`. Se tudo estiver OK, não mencione a revisão.
 
 ## Estrutura de pastas
 
@@ -200,11 +200,11 @@ Tela ou componente novo: termine a estrutura desta skill e aplique o visual na s
 - [ ] Efeito, se existir, sincroniza sistema externo e limpa a subscription.
 - [ ] Nenhum import atravessa a pasta interna de outra feature.
 - [ ] Visual segue `styling-tailwind` e `design-system`: token `ads-*`, `cn` quando há variante, componente `Ads*` em vez de classe copiada na feature.
-- [ ] Todos os estados (carregando, vazio, erro, sucesso, sem permissão) e a Revisão de UX da skill `ux-guidelines` foram tratados.
+- [ ] Todos os estados (carregando, vazio, erro, sucesso, sem permissão) foram tratados; se houver pendência de UX, a skill `ux-guidelines` trouxe as sugestões.
 
 ## Limites desta skill
 
 - Tokens, classes Tailwind, variantes e primitivos visuais: `frontend/react/skills/styling-tailwind/SKILL.md`.
 - Catálogo e contrato dos componentes do design system: `frontend/react/skills/design-system/SKILL.md`.
-- Usabilidade, textos e Revisão de UX: `frontend/react/skills/ux-guidelines/SKILL.md`.
+- Usabilidade, textos e sugestões de melhoria: `frontend/react/skills/ux-guidelines/SKILL.md`.
 - Esta skill não escolhe biblioteca de data fetching, formulário ou roteamento. O limite é o mesmo com qualquer uma delas: página fina, hook da feature como dono dos dados, UI sem endpoint.

@@ -23,8 +23,8 @@ Antes de criar ou alterar qualquer tela, fluxo ou componente de interface, leia 
 - Identidade visual: se a pessoa informar um design system, marca ou paleta, use o que ela passou. Se o projeto já existir, respeite o tema, os tokens e os componentes dele, sem trocar pelo Alquimia. Só em projeto novo sem referência use o design system Alquimia (https://alquimia-ds.2-end.online/design-system), reproduzido em React. Não use cor, fonte ou espaço fora dos tokens da identidade em uso.
 - Implemente todos os estados: carregando, vazio, erro, sucesso e sem permissão.
 - Textos da interface em português do Brasil, pelas regras T do guia.
-- Ao terminar, inclua na resposta a "Revisão de UX" no formato do guia, em linguagem simples.
-- Não entregue com problemas de severidade 3 ou 4 sem avisar a pessoa. Se o pedido dela quebrar uma regra de severidade 3 ou 4, faça o pedido e avise qual regra e qual risco.
+- Ao terminar, se sobrar algo a melhorar na interface, inclua "Sugestões de melhoria da interface" no formato O que / Por quê / Sugestão do guia. Se tudo estiver OK, não mencione a revisão.
+- Não entregue com problemas de severidade 3 ou 4 sem avisar a pessoa. Se o pedido dela quebrar uma regra de severidade 3 ou 4, faça o pedido e avise no mesmo formato de sugestão.
 
 ## Pré-requisito
 - Docker Desktop instalado e aberto.

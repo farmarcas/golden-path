@@ -79,12 +79,18 @@ heurísticas de Nielsen e as Leis de UX em `frontend/UX-GUIDELINES.md`. O
 principal, a ação primária e os estados (carregando, vazio, erro, sucesso e sem
 permissão). Textos da interface em português do Brasil, pelas regras T do guia.
 
-Toda entrega de interface termina com a "Revisão de UX" no formato do guia.
-Problema de severidade 3 ou 4 é corrigido antes de entregar ou avisado à pessoa;
-se o pedido dela quebrar uma dessas regras, o agente faz o pedido e avisa qual
-regra e qual risco. Componente que o design system não tem é criado com os
-tokens dele e registrado em "Componentes novos" na revisão. Em conflito: pedido
-explícito (inclusive design system ou marca informados pela pessoa), identidade do projeto existente, design system Alquimia, guia de UX, convenção da plataforma. Em projeto existente, o tema e os componentes dele não são trocados pelo Alquimia, e as regras de comportamento e acessibilidade continuam valendo.
+Toda entrega de interface é revisada em silêncio contra o guia. Só o que não
+ficou OK aparece na resposta, em "Sugestões de melhoria da interface", no
+formato O que / Por quê / Sugestão. Se tudo estiver OK, a revisão não é
+mencionada. Problema de severidade 3 ou 4 é corrigido antes de entregar ou
+avisado à pessoa nesse formato; se o pedido dela quebrar uma dessas regras, o
+agente faz o pedido e avisa no mesmo formato. Componente que o design system
+não tem é criado com os tokens dele e entra nas sugestões. Em conflito: pedido
+explícito (inclusive design system ou marca informados pela pessoa), identidade
+do projeto existente, design system Alquimia, guia de UX, convenção da
+plataforma. Em projeto existente, o tema e os componentes dele não são
+trocados pelo Alquimia, e as regras de comportamento e acessibilidade
+continuam valendo.
 
 ## Restrições Adicionais
 - Segredos nunca entram no git: nada de senhas reais, chaves ou tokens no repositório.
@@ -97,7 +103,7 @@ explícito (inclusive design system ou marca informados pela pessoa), identidade
 - Exceção única: correções pequenas em algo que já existe (texto, cor, bug
   simples) podem ser feitas direto, sem spec.
 - Ao concluir, atualizar o PRD, o funcional e o changelog (skill `product-docs`).
-- Ao concluir entrega com interface, incluir a "Revisão de UX" (skill `ux-guidelines`).
+- Ao concluir entrega com interface, incluir "Sugestões de melhoria da interface" só se houver algo a melhorar (skill `ux-guidelines`).
 - Ao concluir, confirmar que o ambiente sobe e informar a URL de acesso.
 
 ## Governance

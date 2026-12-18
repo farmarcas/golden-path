@@ -41,7 +41,7 @@ Nos casos 1 e 2, os passos abaixo valem como método (necessidades, estados, tex
 4. Em projeto novo sem referência, garanta que `src/styles/globals.css` vem de `frontend/design-system/globals.css` (cópia em `templates/frontend/globals.css`) e instale `lucide-react` para os ícones. Em projeto existente, use o tema que ele já tem e não sobrescreva o `globals.css` dele.
 5. Estilize só com tokens da identidade em uso. Com o Alquimia: de uso (`text-ads-text-primary`, `bg-ads-surface-card`, `border-ads-border-subtle`…) primeiro, escalas (`bg-ads-radar-500`) quando não houver token de uso. Sem hexadecimal solto e sem as cores padrão do Tailwind.
 6. Use os estados que o componente já oferece (`loading`, `disabled`, `error`, `hint`, `empty`) em vez de recriá-los.
-7. Se a necessidade não está no catálogo nem em "O que o design system ainda não cobre", pare e avise a lacuna. Se está em "ainda não cobre", crie o componente com tokens `ads-*`, avise a pessoa e liste-o em "Componentes novos" na Revisão de UX.
+7. Se a necessidade não está no catálogo nem em "O que o design system ainda não cobre", pare e avise a lacuna. Se está em "ainda não cobre", crie o componente com tokens `ads-*`, avise a pessoa e inclua-o em "Sugestões de melhoria da interface" (O que / Por quê / Sugestão).
 8. Passe os textos pelas regras T de `frontend/UX-GUIDELINES.md`: o design system não define o texto final. Preencha sempre `label`, `confirmLabel` e `cancelLabel` com o texto real, sem os valores de exemplo (`Continuar`, `Button Test`).
 9. Percorra o checklist antes de encerrar.
 
@@ -63,7 +63,7 @@ Nos casos 1 e 2, os passos abaixo valem como método (necessidades, estados, tex
 - [ ] Em projeto novo sem referência, `globals.css` é o do design system e ícones são Lucide.
 - [ ] Contrato do componente igual ao do site (nome, propriedades, valores).
 - [ ] Textos finais em português, sem valores de exemplo do design system.
-- [ ] Componente novo registrado como lacuna, com o motivo, para o time de design system.
+- [ ] Componente novo entra em "Sugestões de melhoria da interface" (O que / Por quê / Sugestão), para o time de design system.
 
 ## Limites desta skill
 
