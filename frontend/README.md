@@ -7,9 +7,19 @@ A pasta `frontend/react/skills/` é o norte dos agentes que constroem a interfac
 | Skill | Caminho | Uso |
 | --- | --- | --- |
 | Desenvolvimento de componentes | `frontend/react/skills/component-development/SKILL.md` | Estrutura, componentes, estado, hooks e acessibilidade |
+| Design system Alquimia | `frontend/react/skills/design-system/SKILL.md` | Escolha do componente `Ads*`, tokens, ícones e lacunas |
 | Estilização com Tailwind | `frontend/react/skills/styling-tailwind/SKILL.md` | Tokens, classes, variantes e primitivos visuais |
+| Guia de UX | `frontend/react/skills/ux-guidelines/SKILL.md` | Estados, textos, acessibilidade e sugestões de melhoria |
 
 Qual skill abrir em cada contexto está em `frontend/FRONTEND.MD`.
+
+## Guias e arquivos de apoio
+
+| Arquivo | O que é |
+| --- | --- |
+| [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) | Design system Alquimia aplicado ao React: tradução do site (Vue) para React, tokens, catálogo de componentes, lacunas |
+| [design-system/globals.css](design-system/globals.css) | Tokens do design system em Tailwind 4, prontos para copiar para `src/styles/globals.css` |
+| [UX-GUIDELINES.md](UX-GUIDELINES.md) | Heurísticas de Nielsen e Leis de UX como regras com ID (H1 a H10, A, T, V), valores padrão, severidade e formato das sugestões de melhoria (O que / Por quê / Sugestão) |
 
 ## `component-development`
 
@@ -28,7 +38,7 @@ O arquivo contém:
 7. **Composição** — `children` em vez de flags de layout, item de lista extraído, `key` estável, formulário com validação no hook da feature.
 8. **Acessibilidade e semântica** — botão, link, label, texto alternativo, headings, foco e diálogo.
 9. **Estados de interface** — carregando, vazio, erro e sucesso na feature; `ErrorBoundary` na página ou na raiz da feature.
-10. **Design com Tailwind** — aponta para `styling-tailwind`: classes nos primitivos `Button`, `TextField`, `StatusBadge` e no layout; feature importa o primitivo.
+10. **Design com Tailwind** — aponta para `styling-tailwind` e `design-system`: classes nos primitivos `AdsButton`, `AdsInput`, `AdsSelect`, `AdsPill` e no layout; feature importa o primitivo.
 11. **Nomeação** — PascalCase, camelCase e kebab-case para componente, hook, arquivo e pasta.
 12. **Checklist de conclusão** — lista que o agente percorre antes de encerrar a tarefa.
 13. **Limites** — o visual fica em `styling-tailwind`. Biblioteca de fetch, formulário e roteador ficam de fora; o limite é página fina, hook da feature dono dos dados, UI sem endpoint.
@@ -44,15 +54,43 @@ O arquivo contém:
 1. **Quando aplicar** — mudanças de classe, token, primitivo visual ou CSS solto.
 2. **Passos obrigatórios** — confirmar o tipo do componente, usar token, compor com `cn`, manter variante no primitivo, tratar estado visual e responsivo.
 3. **Onde o estilo vive** — `src/styles/globals.css`, `src/lib/cn.ts`, classes no JSX. Sem CSS por componente.
-4. **Tokens** — nomes semânticos no `@theme` e a escala padrão do Tailwind para espaço e texto.
-5. **Primitivos visuais** — `Button`, `TextField`, `StatusBadge` e layout como donos das classes.
+4. **Tokens** — tokens `ads-*` do design system (de uso e escalas) no `@theme` e a escala padrão do Tailwind para espaço e texto.
+5. **Primitivos visuais** — `AdsButton`, `AdsInput`, `AdsSelect`, `AdsPill` e layout como donos das classes.
 6. **Variantes, layout responsivo e estado visual** — mapa `variant`/`size`, mobile-first, foco, disabled e erro.
 7. **Checklist e limites** — o que fechar antes de encerrar e o que permanece em `component-development`.
+
+## `design-system`
+
+Arquivo: `frontend/react/skills/design-system/SKILL.md`.
+
+Aplica o design system Alquimia (<https://alquimia-ds.2-end.online/design-system>) na interface React. O site documenta o design system em Vue; o Golden Path reproduz o mesmo visual e o mesmo contrato em React, sem trazer Vue.
+
+O arquivo contém:
+
+1. **Quando aplicar** — qualquer tela, componente ou visual.
+2. **Passos obrigatórios** — procurar o componente no catálogo, criar o `Ads*` que falta com o contrato do site, usar `globals.css` do design system, estilizar só com tokens, declarar lacunas.
+3. **Regras que não mudam** — `AdsSelect` para toda escolha de lista, `AdsButton` para ação, `AdsToast` para resultado, `AdsStepper` para 3 passos ou mais.
+4. **Checklist e limites**.
+
+## `ux-guidelines`
+
+Arquivo: `frontend/react/skills/ux-guidelines/SKILL.md`.
+
+Aplica o guia de UX (`frontend/UX-GUIDELINES.md`) a toda interface: heurísticas de Nielsen e Leis de UX transformadas em regras com ID (H1 a H10, A, T, V).
+
+O arquivo contém:
+
+1. **Passos obrigatórios** — tarefa principal, ação primária única, estados (carregando, vazio, erro, sucesso, sem permissão), componente existente, textos em português e, só se houver pendência, "Sugestões de melhoria da interface" no fim da resposta.
+2. **Prioridade em conflito** — pedido explícito, design system, guia de UX, convenção da plataforma.
+3. **Severidade** — 3 e 4 corrigidos antes de entregar ou avisados; 1 e 2 viram melhorias.
+4. **Checklist e limites**.
 
 ## Quando usar cada skill
 
 `frontend/FRONTEND.MD` é a entrada. As skills se complementam.
 
 - Estrutura, estado, props e acessibilidade: `component-development`.
+- Componente e tokens do design system: `design-system`.
 - Visual Tailwind: `styling-tailwind`.
-- Tela ou componente novo: as duas, nesta ordem.
+- Usabilidade, textos e sugestões de melhoria: `ux-guidelines`.
+- Tela ou componente novo: as quatro, nesta ordem: `component-development`, `design-system`, `styling-tailwind`, `ux-guidelines`.

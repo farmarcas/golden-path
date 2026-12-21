@@ -26,6 +26,8 @@ copy backend/node/.dockerignore                 templates/docker/.dockerignore
 copy frontend/react/Dockerfile                  templates/docker/react.Dockerfile
 copy frontend/react/docker/dev-entrypoint.sh    templates/docker/react.dev-entrypoint.sh
 
+copy frontend/design-system/globals.css         templates/frontend/globals.css
+
 for t in PRD.md FUNCIONAL.md FUNCIONAL-INDICE.md CHANGELOG.md DECISAO.md; do
   copy "documentation/templates/$t" "templates/docs/$t"
 done

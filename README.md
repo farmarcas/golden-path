@@ -58,7 +58,7 @@ Só correções pequenas (um texto, uma cor, um bug simples) podem ser pedidas d
 
 ```text
 golden-path/
-├── frontend/react/      Tela: React + Vite + Tailwind
+├── frontend/react/      Tela: React + Vite + Tailwind, design system Alquimia e guia de UX
 ├── backend/node/        API: Node.js + TypeScript + Prisma (há também guia para Python, sem esqueleto)
 ├── database/postgres/   Banco: PostgreSQL com migrations
 ├── infrastructure/docker/  Docker Compose e guias de ambiente
@@ -73,7 +73,7 @@ Cada pasta traz um **guia** (as regras daquela tecnologia) e **skills** (o passo
 
 | Quero... | A IA abre |
 |---|---|
-| Uma tela | [frontend/FRONTEND.MD](frontend/FRONTEND.MD) |
+| Uma tela | [frontend/FRONTEND.MD](frontend/FRONTEND.MD), com o [design system](frontend/DESIGN-SYSTEM.md) e o [guia de UX](frontend/UX-GUIDELINES.md) |
 | Um endpoint | [backend/BACKEND.md](backend/BACKEND.md) |
 | Uma tabela | [database/DATABASE.md](database/DATABASE.md) |
 | Rodar o ambiente | [infrastructure/docker/DOCKER.md](infrastructure/docker/DOCKER.md) |

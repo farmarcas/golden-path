@@ -10,7 +10,7 @@ description: >-
 
 # Desenvolvimento de componentes React
 
-Esta skill é o norte para estrutura, responsabilidade e comportamento. Siga os passos na ordem. Todo componente visível usa Tailwind pela skill `frontend/react/skills/styling-tailwind/SKILL.md`: leia as duas ao criar tela ou componente, nesta ordem.
+Esta skill é o norte para estrutura, responsabilidade e comportamento. Siga os passos na ordem. Todo componente visível usa Tailwind pela skill `frontend/react/skills/styling-tailwind/SKILL.md` e o design system Alquimia pela skill `frontend/react/skills/design-system/SKILL.md`. As regras de usabilidade (estados, textos, acessibilidade e, se precisar, sugestões de melhoria) estão em `frontend/react/skills/ux-guidelines/SKILL.md`. Ao criar tela ou componente, leia nesta ordem: esta, `design-system`, `styling-tailwind` e `ux-guidelines`.
 
 ## Quando aplicar
 
@@ -28,10 +28,11 @@ Leia esta skill antes de:
 3. Coloque o arquivo na pasta da classificação abaixo.
 4. Declare o contrato em TypeScript antes de escrever o JSX.
 5. Implemente o componente como função nomeada. Dados e callbacks entram por props.
-6. Aplique o visual com a skill `styling-tailwind`: tokens, `cn` e primitivo de UI.
+6. Escolha o componente `Ads*` do design system (skill `design-system`) e aplique o visual com a skill `styling-tailwind`: tokens, `cn` e primitivo de UI.
 7. Trate carregamento, vazio e erro no mesmo fluxo da feature.
 8. Use HTML semântico e garanta teclado e rótulos.
 9. Percorra o checklist de conclusão antes de encerrar.
+10. Se sobrar algo a melhorar na interface, feche a resposta com "Sugestões de melhoria da interface" da skill `ux-guidelines`. Se tudo estiver OK, não mencione a revisão.
 
 ## Estrutura de pastas
 
@@ -99,7 +100,7 @@ export function InvoiceStatus({ status, onRetry }: InvoiceStatusProps) {
     return (
       <button
         type="button"
-        className="bg-primary text-primary-foreground rounded-md px-3 py-2"
+        className="bg-ads-surface-brand text-ads-text-contrast rounded-ads-sm px-3 py-2"
         onClick={onRetry}
       >
         Tentar cobrança novamente
@@ -107,7 +108,7 @@ export function InvoiceStatus({ status, onRetry }: InvoiceStatusProps) {
     );
   }
 
-  return <p className="text-foreground">{labelByStatus[status]}</p>;
+  return <p className="text-ads-text-primary">{labelByStatus[status]}</p>;
 }
 ```
 
@@ -173,9 +174,9 @@ Limites de erro (`ErrorBoundary`) ficam na página ou na raiz da feature, não e
 A skill `frontend/react/skills/styling-tailwind/SKILL.md` é obrigatória para o desenho da aplicação. Ela define tokens, `cn`, variantes e onde a classe mora. Esta skill só aponta o vínculo.
 
 - Página, feature, UI e layout que aparecem na tela recebem classes Tailwind. Sem CSS por componente e sem `style` para cor, espaçamento ou tipografia.
-- Botão, campo, badge e casca da página são primitivos (`Button`, `TextField`, `StatusBadge`, layout). As classes ficam nesses arquivos, em `components/ui/` e `components/layout/`.
+- Botão, campo, seleção, pill e casca da página são primitivos do design system Alquimia (`AdsButton`, `AdsInput`, `AdsSelect`, `AdsPill`, layout). As classes ficam nesses arquivos, em `components/ui/` e `components/layout/`. O catálogo e o contrato de cada um estão em `frontend/DESIGN-SYSTEM.md`.
 - Feature e página importam o primitivo. Não copiam a string de classes para recriar o mesmo papel.
-- Cor e raio usam token semântico (`bg-primary`, `text-foreground`, `border-border`, `rounded-md`), definidos no `@theme` da skill de Tailwind.
+- Cor e raio usam token do design system (`bg-ads-surface-card`, `text-ads-text-primary`, `border-ads-border-subtle`, `rounded-ads-md`), definidos no `@theme` de `globals.css`.
 
 Tela ou componente novo: termine a estrutura desta skill e aplique o visual na skill de Tailwind antes do checklist.
 
@@ -186,7 +187,7 @@ Tela ou componente novo: termine a estrutura desta skill e aplique o visual na s
 - Pastas de feature: kebab-case (`invoice-list`).
 - Arquivos de componente: PascalCase. Arquivos de hook: camelCase (`useInvoiceList.ts`).
 - Sem abreviações opacas (`btn`, `usr`, `comp1`).
-- Prefixo de componente de UI descreve o papel (`TextField`, `StatusBadge`), não o visual (`RedButton`).
+- Componente de UI do design system leva o nome do site, com prefixo `Ads` (`AdsInput`, `AdsPill`). Componente de UI criado fora do catálogo descreve o papel (`PeriodSummary`), não o visual (`RedButton`).
 
 ## Checklist de conclusão
 
@@ -198,9 +199,12 @@ Tela ou componente novo: termine a estrutura desta skill e aplique o visual na s
 - [ ] Botão, link, label, alt e foco estão corretos.
 - [ ] Efeito, se existir, sincroniza sistema externo e limpa a subscription.
 - [ ] Nenhum import atravessa a pasta interna de outra feature.
-- [ ] Visual segue `styling-tailwind`: token semântico, `cn` quando há variante, primitivo de UI em vez de classe copiada na feature.
+- [ ] Visual segue `styling-tailwind` e `design-system`: token `ads-*`, `cn` quando há variante, componente `Ads*` em vez de classe copiada na feature.
+- [ ] Todos os estados (carregando, vazio, erro, sucesso, sem permissão) foram tratados; se houver pendência de UX, a skill `ux-guidelines` trouxe as sugestões.
 
 ## Limites desta skill
 
 - Tokens, classes Tailwind, variantes e primitivos visuais: `frontend/react/skills/styling-tailwind/SKILL.md`.
+- Catálogo e contrato dos componentes do design system: `frontend/react/skills/design-system/SKILL.md`.
+- Usabilidade, textos e sugestões de melhoria: `frontend/react/skills/ux-guidelines/SKILL.md`.
 - Esta skill não escolhe biblioteca de data fetching, formulário ou roteamento. O limite é o mesmo com qualquer uma delas: página fina, hook da feature como dono dos dados, UI sem endpoint.
